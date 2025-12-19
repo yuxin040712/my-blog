@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+<h2 class="post-title">{{ post.title }}</h2>
+<div class="post-body">{{ post.content | emotes }}</div>
+
+<form
+  method="post"
+  action="{{ url_for('delete_post', post_id=post.id) }}"
+  onsubmit="return confirm('确定要删除这篇文章吗？');"
+>
+  <button class="danger-btn" type="submit">删除文章</button>
+</form>
+
+
+
+{% endblock %}

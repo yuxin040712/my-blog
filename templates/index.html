@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}首页{% endblock %}
+
+{% block content %}
+
+<div id="search" class="search-bar">
+  <form class="search-form" method="get" action="{{ url_for('index') }}">
+    <span class="search-dot" aria-hidden="true"></span>
+
+    <input
+      class="search-input"
+      name="q"
+      value="{{ q or '' }}"
+      placeholder="Search title..."
+      autocomplete="off"
+    />
+
+    <button class="search-btn" type="submit">Go</button>
+
+    {% if q %}
+      <a class="search-clear" href=" 'index') }}">Clear</a >
+    {% endif %}
+  </form>
+</div>
+
+<div class="page-title">Posts</div>
+
+<div class="card-grid">
+  {% for p in posts %}
+    <a class="post-card {% if loop.index % 6 == 1 %}tile-sq{% elif loop.index % 6 == 2 %}tile-wide{% elif loop.index % 6 == 3 %}tile-tall{% elif loop.index % 6 == 4 %}tile-sq{% elif loop.index % 6 == 5 %}tile-wide{% else %}tile-sq{% endif %}"
+   href="{{ url_for('post_detail', post_id=p.id) }}">
+      <div class="card-title">{{ p.title }}</div>
+      <div class="card-summary">{{ p.summary }}</div>
+    </a >
+  {% endfor %}
+</div>  <!-- card-grid 结束 -->
+
+
+
+
+<div id="comments" class="comments">
+  <div class="comments-title">留言区</div>
+
+  <form class="comment-form" method="post" action="{{ url_for('add_site_comment') }}">
+    <input class="comment-nick" name="nickname" placeholder="昵称" />
+
+    
+   <!-- 表情选择栏 -->
+  <div class="emote-picker">
+    {% for name in emote_names %}
+      <img
+        src="{{ url_for('static', filename='emotes/' ~ name ~ '.png') }}"
+        class="emote-pick"
+        data-code="[e:{{ name }}]"
+        title="{{ name }}"
+      >
+    {% endfor %}
+  </div>
+
+    <textarea class="comment-text" name="content" placeholder="写点什么吧…" required></textarea>
+
+    <button class="comment-btn" type="submit">发送</button>
+  </form>
+
+  <div class="comment-list">
+    {% for c in comments %}
+      <div class="comment-item">
+        <div class="comment-meta">
+          <b>{{ c.nickname }}</b>
+          <span class="comment-time">{{ c.created_at }}</span>
+        </div>
+        <div class="comment-content">{{ c.content | emotes }}</div>
+      </div>
+    {% else %}
+      <div class="comment-empty">还没有留言，来当第一个。</div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+<!-- 背景 + 居中框架-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}blog1{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+
+<script>
+document.addEventListener("click", function (e) {
+  if (!e.target.classList.contains("emote-pick")) return;
+
+  const code = e.target.dataset.code;
+  const textarea = e.target.closest("form").querySelector("textarea");
+  if (!textarea) return;
+
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const text = textarea.value;
+
+  textarea.value = text.slice(0, start) + code + text.slice(end);
+  textarea.focus();
+  textarea.selectionStart = textarea.selectionEnd = start + code.length;
+});
+</script>
+
+
+
+
+
+<body class="bg">
+  <div class="shell">
+    <div class="banner">
+  <div class="banner-inner banner-row">
+
+    <!-- 左：logo -->
+    <img
+      class="logo"
+      src="{{ url_for('static', filename='images/logo.png') }}"
+      alt="my blog"
+    >
+
+    <!-- 右：两个装饰图 -->
+    <div class="logo-decor-wrap">
+      <img
+        class="logo-decor"
+        src="{{ url_for('static', filename='images/11.png') }}"
+        alt=""
+      >
+      <img
+        class="logo-decor"
+        src="{{ url_for('static', filename='images/vv.png') }}"
+        alt=""
+      >
+    </div>
+
+  </div>
+</div>
+
+   <div class="content">
+
+  <!-- 左侧 Navi -->
+  <aside class="navi">
+  <div class="panel">
+    <div class="panel-inner">
+      <div class="panel-title">Navi(⸝⸝⸝ ╸▵╺⸝⸝⸝) </div>
+
+      <a class="nav-item" href="{{ url_for('index') }}">主页</a >
+      <a class="nav-item" href="{{ url_for('new_post') }}">写文章</a >
+      <a class="nav-item" href="{{ url_for('index') }}#comments">留言</a >
+      <a class="nav-item" href="{{ url_for('index') }}#search">搜索</a >
+
+    </div>
+  </div>
+
+<div class="navi-decor">
+    <img src="{{ url_for('static', filename='images/7.png') }}" alt="">
+    <img src="{{ url_for('static', filename='images/e.png') }}" alt="">
+    <img src="{{ url_for('static', filename='images/aa.png') }}" alt="">
+    
+  </div>
+</aside>
+
+
+</aside>
+
+  <!-- 右侧 主内容 -->
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+  </div>
+</body>
+</html>

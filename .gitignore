@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.env
+.venv/
+venv/
+
+.vscode/
+.idea/
+.DS_Store
+
+# 本地数据，不上传
+data/
+*.db

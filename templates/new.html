@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}写文章{% endblock %}
+
+{% block content %}
+<div class="page-title">写一篇文章</div>
+
+{% if error %}
+  <div class="form-error">{{ error }}</div>
+{% endif %}
+
+<form class="post-form" method="post" action="{{ url_for('new_post') }}">
+  <input class="post-input" name="title" placeholder="标题（必填）"
+         value="{{ title or '' }}" required />
+
+  <input class="post-input" name="summary" placeholder="简介（可选，留空会自动生成）"
+         value="{{ summary or '' }}" />
+
+           <!-- 表情栏 -->
+  <div class="emote-picker">
+    {% for name in emote_names %}
+      <img
+        src="{{ url_for('static', filename='emotes/' ~ name ~ '.png') }}"
+        class="emote-pick"
+        data-code="[e:{{ name }}]"
+        title="{{ name }}"
+      >
+    {% endfor %}
+  </div>
+
+  <textarea class="post-textarea" name="content" placeholder="正文（必填）" required>{{ content or '' }}</textarea>
+
+  <button class="post-btn" type="submit">发布</button>
+</form>
+{% endblock %}
